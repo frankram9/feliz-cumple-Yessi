@@ -1,0 +1,123 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at center, #1a0025, #000);
+    height: 100vh;
+    overflow: hidden;
+    color: white;
+}
+
+/* ENCABEZADO FIJO */
+.top {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 10px 0 8px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+    text-align: center;
+    z-index: 100;
+}
+
+.top h1 {
+    color: #ff5fd2;
+    font-size: 26px;
+    text-shadow: 0 0 15px #ff5fd2;
+    margin-bottom: 6px;
+}
+
+.top audio {
+    width: 85%;
+    max-width: 300px;
+}
+
+/* ESCENA */
+.scene {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    width: 300px;
+    height: 300px;
+    transform: translate(-50%, -50%);
+}
+
+/* CORAZÓN CENTRAL */
+.heart-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 80px;
+    height: 80px;
+    background: #ff4fd8;
+    transform: translate(-50%, -50%) rotate(45deg);
+    animation: pulse 2s infinite;
+    box-shadow: 0 0 35px #ff4fd8;
+}
+
+.heart-center::before,
+.heart-center::after {
+    content: "";
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: #ff4fd8;
+    border-radius: 50%;
+}
+
+.heart-center::before { top: -40px; }
+.heart-center::after { left: -40px; }
+
+/* CONTENEDOR DE MENSAJES */
+#messages {
+    position: fixed;
+    top: 65%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    text-align: center;
+    pointer-events: none;
+}
+
+/* MENSAJE */
+.message {
+    margin: 8px 0;
+    font-size: 18px;
+    color: #ffb6ff;
+    text-shadow: 0 0 8px #ff5fd2;
+    animation: fromHeart 0.8s ease, glow 2s ease-in-out infinite;
+}
+
+/* ANIMACIONES */
+@keyframes pulse {
+    0%,100% {
+        transform: translate(-50%, -50%) rotate(45deg) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -50%) rotate(45deg) scale(1.25);
+    }
+}
+
+@keyframes fromHeart {
+    from {
+        opacity: 0;
+        transform: translateY(-120px) scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes glow {
+    0%,100% {
+        text-shadow: 0 0 8px #ff5fd2;
+    }
+    50% {
+        text-shadow: 0 0 18px #ff9ae8;
+    }
+}
